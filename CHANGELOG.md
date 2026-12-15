@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.2.2](https://github.com/H3nSte1n/coverage-badge-creator/compare/v2.2.1...v2.2.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* exit with code 1 when the CLI fails ([41ac411](https://github.com/H3nSte1n/coverage-badge-creator/commit/41ac411692b23e3553d9c8a9b24f0ec8bf88dc91))
+
 ### [2.2.1](https://github.com/H3nSte1n/coverage-badge-creator/compare/v2.2.0...v2.2.1) (2026-12-15)
 
 
