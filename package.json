@@ -22,7 +22,7 @@
     "preversion": "npm run lint",
     "version": "npm run format && git add -A src",
     "postversion": "git push && git push --tags",
-    "release": "npm run cover && standard-version --no-verify",
+    "release": "npm test && standard-version --no-verify",
     "coverage:badge": "node lib/index.js --config './.conversion-badge-config'",
     "build:action": "ncc build src/action-entry.ts -o dist --license licenses.txt",
     "build:all": "npm run build && npm run build:action"

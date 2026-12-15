@@ -7,6 +7,12 @@ import { StringUtils } from "../../src/utils/StringUtils"
 describe('Readme', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    // Never write to the real README while testing
+    jest.spyOn(FileUtils, 'writeFile').mockImplementation(() => undefined);
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   })
 
   describe('#prepareData', () => {
@@ -83,6 +89,7 @@ describe('Readme', () => {
     })
     it('should call #writeFile', () => {
       const writeFileSpy = jest.spyOn(FileUtils, 'writeFile');
+      writeFileSpy.mockClear();
       Readme.insertCov();
       expect(writeFileSpy).toHaveBeenCalledTimes(1)
     })
