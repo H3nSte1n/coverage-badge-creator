@@ -20,11 +20,16 @@ describe('SetupValidation', () => {
 
     it('should reject when coverage file does not exist', async () => {
       jest.spyOn(FileUtils, 'checkFileExist').mockReturnValue(false);
-      const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation();
+      jest.spyOn(console, 'info').mockImplementation();
 
-      await SetupValidation.scan();
+      await expect(SetupValidation.scan()).rejects.toEqual('❌ No Coverage file found');
+    });
 
-      expect(consoleErrorSpy).toHaveBeenCalled();
+    it('should reject when only the README is missing', async () => {
+      jest.spyOn(FileUtils, 'checkFileExist').mockImplementation((path: string) => path === Globals.DEFAULT_COV_PATH);
+      jest.spyOn(console, 'info').mockImplementation();
+
+      await expect(SetupValidation.scan()).rejects.toEqual('❌ No README file found');
     });
   });
 
@@ -61,9 +66,7 @@ describe('SetupValidation', () => {
 
       await expect(SetupValidation.loadConfig()).rejects.toBeUndefined();
 
-      expect(consoleErrorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Parsing configuration file failed'),
-      );
+      expect(consoleErrorSpy).toHaveBeenCalledWith(expect.stringContaining('Parsing configuration file failed'));
     });
   });
 });

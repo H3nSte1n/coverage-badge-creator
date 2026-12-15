@@ -1,6 +1,6 @@
 {
   "name": "coverage-badge-creator",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Coverage Badge Creator creates badges based on your test coverage and inserts them into the README",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -47,7 +47,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/H3nSte1n/coverage-badge-creator"
+    "url": "git+https://github.com/H3nSte1n/coverage-badge-creator.git"
   },
   "homepage": "https://github.com/H3nSte1n/coverage-badge-creator#readme",
   "overrides": {
